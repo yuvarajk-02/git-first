@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav ul li {
+      list-style: none;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: #00bcd4;
+      color: white;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 2rem;
+      background: #00bcd4;
+      color: white;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-text h2 {
+      font-size: 2.5rem;
+    }
+
+    .hero-text p {
+      margin-top: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.7rem 1.5rem;
+      background: #fff;
+      color: #00bcd4;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+      margin-left: 1rem;
+    }
+
+    .btn:hover {
+      background: #e0f7fa;
+    }
+
+    .btn-view {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.5rem 1rem;
+      background-color: #000;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-view:hover {
+      background-color: #333;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .circle-container {
+      display: inline-block;
+      padding: 10px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+
+    .circle-container img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #fff;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 0px rgba(255, 255, 255, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+      }
+    }
+
+    .section {
+      padding: 3rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .project-card {
+      background: rgb(173, 211, 230);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
+    }
+
+    .skill-card img {
+      width: 130px;
+      height: 95px;
+      object-fit: contain;
+    }
+
+    .skill-name {
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+
+    .progress-circle {
+      margin: 1rem auto;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: conic-gradient(#00bcd4 calc(var(--percent) * 1%), #ddd 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .education {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+      gap: 2rem;
+    }
+
+    .education img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .edu-details h3 {
+      margin-bottom: 0.5rem;
+      color: #00bcd4;
+    }
+
+    .edu-details p {
+      margin: 0.2rem 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #111;
+      color: white;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-image {
+        margin-top: 2rem;
+      }
+
+      .education {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .education img {
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Portfolio</h1>
+      <ul>
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#skills" class="nav-link">Skill</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="yuvaraj_resume.pdf" download class="nav-link">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h2>Hello, I'm <span style="font-weight: bold;">Yuvaraj K</span></h2>
+      <p>A Web Developer passionate about clean code and elegant design.</p>
+      <a href="#projects" class="btn">View Projects</a>
+    </div>
+    <div class="hero-image">
+      <div class="circle-container">
+        <img src="profile.jpg" alt="Your Profile Image" />
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>Project 1: Food Website</h3>
+      <p>A responsive and visually appealing food website developed using HTML and CSS.</p>
+      <a href="projectcard.png" class="btn-view" target="_blank">View</a>
+    </div>
+    <div class="project-card">
+      <h3>Project 2: Image Submission</h3>
+      <p>A modern and responsive photo submission page using HTML, CSS, and Bootstrap.</p>
+      <a href="projectcard1.png" class="btn-view" target="_blank">View</a>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card" style="--percent: 90">
+        <img src="pycard.jpeg" alt="Python">
+        <div class="skill-name">Python</div>
+        <div class="percentage">90%</div>
+      </div>
+      <div class="skill-card" style="--percent: 85">
+        <img src="javacard.jpeg" alt="Java">
+        <div class="skill-name">Java</div>
+        <div class="percentage">85%</div>
+      </div>
+      <div class="skill-card" style="--percent: 75">
+        <img src="htmlcardx.jpeg" alt="HTML">
+        <div class="skill-name">HTML</div>
+        <div class="percentage">75%</div>
+      </div>
+      <div class="skill-card" style="--percent: 60">
+        <img src="csscard.jpeg" alt="CSS">
+        <div class="skill-name">CSS</div>
+        <div class="percentage">60%</div>
+      </div>
+    </div>
+
+    <h1>Education qualification</h1>
+    <div class="education">
+      <img src="college.jpeg" alt="College Logo">
+      <div class="edu-details">
+        <h3>Bachelor of Science in Computer Science</h3>
+        <p>Sri Balaji Chockalingam College of Engineering</p>
+        <p>2022 – 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>I am a front-end web developer who loves building responsive and accessible websites that provide great user experiences.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Yuvaraj K. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - sectionHeight / 3) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
